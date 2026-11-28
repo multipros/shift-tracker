@@ -17,6 +17,14 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
 .btn-google:hover { background: #f0f0f0; }
 .btn-google img { width: 20px; height: 20px; }
 
+.login-screen { padding: 1.5rem 0; }
+.login-info { max-width: 360px; text-align: left; font-size: 13px; color: #aaa; line-height: 1.7; }
+.login-info h2 { font-size: 14px; color: #ddd; margin: 14px 0 6px; }
+.login-info ul { padding-left: 18px; }
+.login-info li { margin-bottom: 3px; }
+.legal-links { text-align: center; font-size: 12px; color: #666; margin: 4px 0 1rem; }
+.legal-links a { color: #4ea3e0; text-decoration: none; }
+.legal-links a:hover { text-decoration: underline; }
 .top-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem; }
 .app-title { font-size: 18px; font-weight: 600; color: #fff; }
 .user-info { display: flex; align-items: center; gap: 8px; }
@@ -181,6 +189,43 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
 .wp-form input { flex: 1; min-width: 80px; background: #111; border: 1px solid #333; border-radius: 8px; padding: 7px 10px; color: #fff; font-size: 13px; }
 .wp-form button { padding: 7px 14px; background: #1D9E75; color: white; border: none; border-radius: 8px; font-size: 13px; cursor: pointer; }
 
+
+/* ===== v2.1 additions ===== */
+.btn-privacy { font-size: 11px; color: #aaa; background: none; border: 1px solid #333; border-radius: 6px; padding: 3px 8px; cursor: pointer; }
+.btn-privacy:hover { background: #1a1a1a; }
+.btn-privacy.on { color: #c8a832; border-color: #c8a832; background: #1a1a0d; }
+body.hide-wages .wage-field { display: none !important; }
+.wb-row { gap: 6px; }
+.wb-name { flex: 1; min-width: 0; }
+.wb-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+.wb-hours, .wb-days { white-space: nowrap; }
+.wb-days { font-size: 11px; color: #aaa; min-width: 46px; text-align: right; }
+.wb-earn { min-width: 64px; text-align: right; }
+.wb-total { gap: 6px; }
+.wb-total-meta { flex: 1; text-align: right; font-size: 11px; color: #aaa; }
+.export-modal { max-width: 350px; }
+.export-modal .field select { width: 170px; }
+.ex-group { margin-bottom: 12px; }
+.ex-title { font-size: 12px; color: #888; margin-bottom: 6px; font-weight: 600; }
+.ex-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.ex-days label { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; color: #aaa; background: #111; border: 1px solid #2a2a2a; border-radius: 6px; padding: 4px 0; cursor: pointer; }
+.ex-quick { display: flex; gap: 6px; margin-top: 6px; }
+.ex-quick button { flex: 1; font-size: 11px; padding: 4px; background: none; border: 1px solid #333; border-radius: 6px; color: #4ea3e0; cursor: pointer; }
+.ex-quick button:hover { background: #0d2233; }
+.ex-checks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.ex-checks label { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #ccc; cursor: pointer; }
+.ex-note { font-size: 10px; color: #666; margin-top: 4px; line-height: 1.5; }
+.ex-preview { background: #111; border-radius: 8px; padding: 8px; font-size: 12px; color: #4caf82; text-align: center; margin-bottom: 10px; font-weight: 500; }
+.ex-dates { display: flex; gap: 8px; margin-bottom: 10px; }
+.ex-dates input { flex: 1; background: #111; border: 1px solid #333; border-radius: 8px; padding: 6px; color: #fff; font-size: 12px; }
+.import-prompt { background: #1a1a0d; border: 1px solid #c8a832; border-radius: 8px; padding: 10px; margin-bottom: 10px; }
+.ip-title { font-size: 12px; color: #c8a832; margin-bottom: 8px; font-weight: 600; line-height: 1.5; }
+.ip-row { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #ddd; margin-bottom: 6px; flex-wrap: wrap; }
+.ip-row .ip-name { flex: 1; min-width: 60px; font-weight: 600; }
+.ip-row input[type=number] { width: 70px; background: #111; border: 1px solid #333; border-radius: 6px; padding: 4px 6px; color: #fff; font-size: 12px; }
+.ip-check { display: flex; align-items: flex-start; gap: 8px; font-size: 12px; color: #ddd; line-height: 1.5; margin-top: 8px; cursor: pointer; }
+
+
 .toast { position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%); background: #1D9E75; color: white; padding: 10px 20px; border-radius: 20px; font-size: 13px; z-index: 999; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
 .toast.show { opacity: 1; }
 .toast.error { background: #A32D2D; }
@@ -191,17 +236,36 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
   <div id="login-screen" class="login-screen">
     <div style="font-size:48px;">⏱️</div>
     <h1>Shift Tracker</h1>
-    <p>Track shifts and earnings across multiple workplaces.<br>Sign in to save your data.</p>
+    <p>Track your work shifts, hours and earnings across multiple workplaces.<br>Sign in with Google to save your data.</p>
     <button class="btn-google" id="btn-google-login">
       <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
       Sign in with Google
     </button>
+
+    <div class="login-info">
+      <h2>What Shift Tracker does</h2>
+      <ul>
+        <li>Log shifts in a monthly calendar, including several shifts per day.</li>
+        <li>Calculate hours and estimated earnings with your own hourly rates, per month or per workplace.</li>
+        <li>See monthly and yearly totals, broken down by workplace.</li>
+        <li>Export your data as text, CSV, .ics calendar file or a printable PDF report.</li>
+        <li>Optionally add your shifts to Google Calendar.</li>
+      </ul>
+      <h2>How your Google data is used</h2>
+      <p>Your name, email and profile picture are used only to sign you in and keep your data separate from other users. If you use Google Calendar sync, the app only <strong>creates</strong> events for your shifts when you ask it to. It does not read, change or delete your existing events. Your data is never sold or shared. Details are in the Privacy Policy.</p>
+      <p style="margin-top:12px;text-align:center;">
+        <a class="legal-links" style="color:#4ea3e0;" href="https://shift-trackeri.netlify.app/privacy-policy">Privacy Policy</a>
+        &nbsp;·&nbsp;
+        <a class="legal-links" style="color:#4ea3e0;" href="https://shift-trackeri.netlify.app/terms">Terms of Service</a>
+      </p>
+    </div>
   </div>
 
   <div id="main-app" class="hidden">
     <div class="top-row">
       <span class="app-title">Shift Tracker</span>
       <div class="user-info">
+        <button class="btn-privacy" id="privacy-btn" title="Hide / show all wages (for showing your schedule to others)">👁 Wages</button>
         <img class="user-avatar" id="user-avatar" src="" alt="">
         <button class="btn-signout" id="btn-signout">Sign out</button>
       </div>
@@ -219,8 +283,8 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
 
     <div class="controls-row">
       <div class="rate-row">
-        <label>Default €/hr</label>
-        <input type="number" id="rate-input" value="12.1" step="0.1" min="0">
+        <label class="wage-field">Default €/hr</label>
+        <input class="wage-field" type="number" id="rate-input" value="12.1" step="0.1" min="0">
         <span class="sync-status syncing" id="sync-status">Connecting...</span>
       </div>
       <div class="toggle-row">
@@ -274,6 +338,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
         <div id="wb-rows"></div>
         <div class="wb-total">
           <span class="wb-total-label">Total</span>
+          <span class="wb-total-meta" id="wb-total-meta"></span>
           <span class="wb-total-val" id="wb-total-val">€0.00</span>
         </div>
       </div>
@@ -284,6 +349,12 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
       <div class="footer-title">📬 CONTACT & SUPPORT</div>
       <div id="contact-rows"></div>
       <div class="footer-version" id="footer-version"></div>
+    </div>
+
+    <div class="legal-links">
+      <a href="https://shift-trackeri.netlify.app/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>
+      &nbsp;·&nbsp;
+      <a href="https://shift-trackeri.netlify.app/terms" target="_blank" rel="noopener">Terms of Service</a>
     </div>
 
     <!-- ADMIN PANEL TOGGLE (only visible to admin) -->
@@ -352,12 +423,89 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
 <div class="modal-overlay hidden" id="import-modal">
   <div class="modal import-modal">
     <h2>📋 Bulk Import</h2>
-    <div class="import-hint">One shift per line:<br><strong>YYYY-MM-DD HH:MM HH:MM</strong><br>Example: 2026-10-05 09:30 16:00</div>
-    <textarea id="import-text" placeholder="2026-10-05 09:30 16:00&#10;2026-10-08 10:00 21:00"></textarea>
+    <div class="import-hint">One shift per line. Wage and workplace are optional:<br><strong>YYYY-MM-DD HH:MM HH:MM [wage] [workplace]</strong><br>2026-12-13 11:00 21:15 12.45 Oulu<br>2026-12-14 10:00 21:15 14.00 Helsinki<br>2026-12-15 09:30 16:00<br>Lines with the same date become separate shifts. Existing shifts on the dates you import are replaced.</div>
+    <textarea id="import-text" placeholder="2026-12-13 11:00 21:15 12.45 Oulu&#10;2026-12-14 10:00 21:15 14.00 Helsinki"></textarea>
+    <div class="import-prompt hidden" id="import-prompt">
+      <div id="import-wp-section" class="hidden">
+        <div class="ip-title">New workplace found. Add to Manage Workplaces too?</div>
+        <div id="import-wp-list"></div>
+      </div>
+      <div id="import-months-wrap" class="hidden">
+        <label class="ip-check"><input type="checkbox" id="import-multi-chk" checked><span id="import-multi-text"></span></label>
+      </div>
+    </div>
     <div class="import-result" id="import-result"></div>
     <div class="modal-actions">
       <button class="btn-cancel" id="import-cancel">Cancel</button>
       <button class="btn-save" id="import-save">Import All</button>
+    </div>
+  </div>
+</div>
+
+<!-- Export Modal -->
+<div class="modal-overlay hidden" id="export-modal">
+  <div class="modal export-modal">
+    <h2>📤 Export</h2>
+    <div class="field"><label>Format</label>
+      <select id="ex-format">
+        <option value="txt">Text .txt (re-importable)</option>
+        <option value="csv">CSV (Google Sheets / Excel)</option>
+        <option value="ics">Calendar .ics</option>
+        <option value="pdf">PDF report (print)</option>
+      </select>
+    </div>
+    <div class="field"><label>Period</label>
+      <select id="ex-period">
+        <option value="month">This month</option>
+        <option value="year">This year</option>
+        <option value="all">All data</option>
+        <option value="custom">Custom range</option>
+      </select>
+    </div>
+    <div class="ex-dates hidden" id="ex-custom">
+      <input type="date" id="ex-from"><input type="date" id="ex-to">
+    </div>
+    <div class="ex-group">
+      <div class="ex-title">Days of the week</div>
+      <div class="ex-days">
+        <label><input type="checkbox" class="ex-day" value="1" checked>Mon</label>
+        <label><input type="checkbox" class="ex-day" value="2" checked>Tue</label>
+        <label><input type="checkbox" class="ex-day" value="3" checked>Wed</label>
+        <label><input type="checkbox" class="ex-day" value="4" checked>Thu</label>
+        <label><input type="checkbox" class="ex-day" value="5" checked>Fri</label>
+        <label><input type="checkbox" class="ex-day" value="6" checked>Sat</label>
+        <label><input type="checkbox" class="ex-day" value="0" checked>Sun</label>
+      </div>
+      <div class="ex-quick">
+        <button type="button" data-set="all">All</button>
+        <button type="button" data-set="week">Mon–Fri</button>
+        <button type="button" data-set="wknd">Sat–Sun</button>
+      </div>
+    </div>
+    <div class="field"><label>Workplace</label><select id="ex-wp"></select></div>
+    <div class="ex-group">
+      <div class="ex-title">Include</div>
+      <div class="ex-checks">
+        <label><input type="checkbox" id="ex-inc-wp" checked> Workplace</label>
+        <label><input type="checkbox" id="ex-inc-hours" checked> Hours</label>
+        <label><input type="checkbox" id="ex-inc-rate" checked> Hourly rate</label>
+        <label><input type="checkbox" id="ex-inc-earn" checked> Earnings (wage)</label>
+      </div>
+      <div class="ex-note">Text format uses workplace and hourly rate only, so it can be imported again.</div>
+    </div>
+    <div class="field"><label>Currency</label>
+      <select id="ex-cur">
+        <option value="EUR">EUR €</option><option value="USD">USD $</option><option value="GBP">GBP £</option>
+        <option value="CHF">CHF</option><option value="SEK">SEK kr</option><option value="NOK">NOK kr</option>
+        <option value="DKK">DKK kr</option><option value="THB">THB ฿</option><option value="JPY">JPY ¥</option>
+        <option value="NONE">No currency symbol</option>
+      </select>
+    </div>
+    <div class="ex-note" style="margin:-4px 0 10px;">Currency is only a label on the file. Amounts are not converted.</div>
+    <div class="ex-preview" id="ex-preview"></div>
+    <div class="modal-actions">
+      <button class="btn-cancel" id="ex-cancel">Cancel</button>
+      <button class="btn-save" id="ex-go">Export</button>
     </div>
   </div>
 </div>
@@ -369,7 +517,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
     <div id="wp-list"></div>
     <div class="wp-form">
       <input type="text" id="wp-name-input" placeholder="Workplace name">
-      <input type="number" id="wp-rate-input" placeholder="€/hr" style="width:80px;">
+      <input type="number" class="wage-field" id="wp-rate-input" placeholder="€/hr" style="width:80px;">
       <button id="wp-add-btn">Add</button>
     </div>
     <div style="margin-top:12px;">
@@ -413,6 +561,7 @@ let shifts={}, selectedDay=null, hourlyRate=12.1, multiMode=false;
 let currentUser=null, unsubShifts=null, workplaces=[], gcalToken=null;
 let isAdmin=false;
 let announceActive=false;
+let hideWages=(()=>{try{return localStorage.getItem('hide_wages')==='1';}catch(e){return false;}})();
 
 const syncEl=document.getElementById('sync-status');
 const multiToggle=document.getElementById('multi-toggle');
@@ -434,7 +583,7 @@ provider.addScope('https://www.googleapis.com/auth/calendar.events');
 onAuthStateChanged(auth, async user => {
   if(user) {
     currentUser=user;
-    isAdmin = ADMIN_UIDS.includes(user.uid);
+    isAdmin = (user.uid === ADMIN_UID);
     document.getElementById('login-screen').classList.add('hidden');
     document.getElementById('main-app').classList.remove('hidden');
     document.getElementById('user-avatar').src=user.photoURL||'';
@@ -726,7 +875,12 @@ document.getElementById('rate-input').addEventListener('input',function(){hourly
 function dateKey(y,m,d){return y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');}
 function timeToMins(t){const p=t.split(':');return parseInt(p[0])*60+parseInt(p[1]);}
 function calcHours(s,e,b=0){let m=timeToMins(e)-timeToMins(s)-(b||0);if(m<0)m+=1440;return Math.max(0,m/60);}
-function fmtH(h){return Math.floor(h)+':'+String(Math.round((h%1)*60)).padStart(2,'0');}
+function fmtH(h){const t=Math.round(h*60);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0');}
+const $=id=>document.getElementById(id);
+const pad2=n=>String(n).padStart(2,'0');
+function esc(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function money(x){return hideWages?'€•••':'€'+x.toFixed(2);}
+function normShifts(d){return Array.isArray(d.shifts)?d.shifts:[{start:d.start,end:d.end,brk:d.brk||0,rate:d.rate||hourlyRate,wp:d.wp||''}];}
 
 function render() {
   const y=currentDate.getFullYear(),m=currentDate.getMonth();
@@ -737,11 +891,11 @@ function render() {
   let html='';
   for(let i=0;i<offset;i++)html+='<div class="day-cell empty"></div>';
   let totalHours=0,totalDays=0,totalIncome=0;
-  const wpHours={},wpIncome={};
+  const wpHours={},wpIncome={},wpDays={};
   for(let d=1;d<=dim;d++){
     const key=dateKey(y,m,d),data=shifts[key];
     const isToday=today.getFullYear()===y&&today.getMonth()===m&&today.getDate()===d;
-    const sl=data?(Array.isArray(data.shifts)?data.shifts:[{start:data.start,end:data.end,brk:data.brk||0,rate:data.rate||hourlyRate,wp:data.wp||''}]):[];
+    const sl=data?normShifts(data):[];
     const hasShift=sl.length>0,isMulti=sl.length>1;
     let cls='day-cell';
     if(isToday)cls+=' today';
@@ -752,11 +906,13 @@ function render() {
       sl.forEach((s,i)=>{
         const r=s.rate||hourlyRate,h=calcHours(s.start,s.end,s.brk),earn=h*r;
         dayTotal+=earn;totalHours+=h;totalIncome+=earn;
-        if(s.wp){wpHours[s.wp]=(wpHours[s.wp]||0)+h;wpIncome[s.wp]=(wpIncome[s.wp]||0)+earn;}
+        const wk=s.wp||'';
+        wpHours[wk]=(wpHours[wk]||0)+h;wpIncome[wk]=(wpIncome[wk]||0)+earn;
+        (wpDays[wk]=wpDays[wk]||new Set()).add(d);
         if(i>0)inner+='<div class="shift-divider"></div>';
-        inner+='<div class="shift-entry"><div class="shift-time">'+s.start+'–'+s.end+'</div><div class="shift-earn'+(i>0?' alt':'')+'">€'+earn.toFixed(2)+'</div></div>';
+        inner+='<div class="shift-entry"><div class="shift-time">'+s.start+'–'+s.end+'</div><div class="shift-earn'+(i>0?' alt':'')+'">'+money(earn)+'</div></div>';
       });
-      if(isMulti)inner+='<div class="day-total">€'+dayTotal.toFixed(2)+'</div>';
+      if(isMulti)inner+='<div class="day-total">'+money(dayTotal)+'</div>';
     }
     html+='<div class="'+cls+'" data-day="'+d+'">'+inner+'</div>';
   }
@@ -764,16 +920,21 @@ function render() {
   document.querySelectorAll('.day-cell[data-day]').forEach(el=>el.addEventListener('click',()=>openModal(parseInt(el.dataset.day))));
   document.getElementById('stat-days').textContent=totalDays;
   document.getElementById('stat-hours').textContent=fmtH(totalHours);
-  document.getElementById('stat-income').textContent='€'+totalIncome.toFixed(2);
-  document.getElementById('stat-yearly').textContent='€…';
-  if(multiMode&&Object.keys(wpIncome).length>0){
-    document.getElementById('wb-rows').innerHTML=Object.keys(wpIncome).map(wp=>{
-      const c=(workplaces.find(w=>w.name===wp)||{color:'#aaa'}).color;
-      return '<div class="wb-row"><span class="wb-name"><span style="width:8px;height:8px;border-radius:50%;background:'+c+';display:inline-block;"></span>'+wp+'</span><span class="wb-hours">'+fmtH(wpHours[wp]||0)+'</span><span class="wb-earn">€'+(wpIncome[wp]||0).toFixed(2)+'</span></div>';
+  document.getElementById('stat-income').textContent=money(totalIncome);
+  document.getElementById('stat-yearly').textContent=hideWages?'€•••':'€…';
+  const namedWps=Object.keys(wpIncome).filter(k=>k);
+  if(multiMode&&namedWps.length>0){
+    const keys=namedWps.concat(('' in wpIncome)?['']:[]);
+    document.getElementById('wb-rows').innerHTML=keys.map(wp=>{
+      const wo=workplaces.find(w=>w.name===wp);
+      const c=wo?wo.color:'#aaa';
+      const nd=wpDays[wp]?wpDays[wp].size:0;
+      return '<div class="wb-row"><span class="wb-name"><span class="wb-dot" style="background:'+c+'"></span>'+esc(wp||'No workplace')+'</span><span class="wb-hours">'+fmtH(wpHours[wp]||0)+' Hrs.</span><span class="wb-days">'+nd+(nd===1?' Day':' Days')+'</span><span class="wb-earn">'+money(wpIncome[wp]||0)+'</span></div>';
     }).join('');
-    document.getElementById('wb-total-val').textContent='€'+totalIncome.toFixed(2);
+    document.getElementById('wb-total-meta').textContent=fmtH(totalHours)+' Hrs. · '+totalDays+(totalDays===1?' Day':' Days');
+    document.getElementById('wb-total-val').textContent=money(totalIncome);
     document.getElementById('wp-breakdown').classList.remove('hidden');
-  } else if(!multiMode) { document.getElementById('wp-breakdown').classList.add('hidden'); }
+  } else { document.getElementById('wp-breakdown').classList.add('hidden'); }
   if(currentUser){
     const cy=y,mh={};
     Object.keys(shifts).forEach(k=>{
@@ -794,7 +955,7 @@ function render() {
         const sl=Array.isArray(d.shifts)?d.shifts:[{start:d.start,end:d.end,brk:d.brk||0,rate:rate}];
         return acc+sl.reduce((a,s)=>a+calcHours(s.start,s.end,s.brk)*(s.rate||rate),0);
       },0);
-    })).then(vals=>document.getElementById('stat-yearly').textContent='€'+vals.reduce((a,b)=>a+b,0).toFixed(2));
+    })).then(vals=>document.getElementById('stat-yearly').textContent=money(vals.reduce((a,b)=>a+b,0)));
   }
 }
 
@@ -807,7 +968,7 @@ function buildShiftBlock(idx,shift){
     ${multiMode&&workplaces.length>0?`<div class="field"><label>Workplace</label><select class="sb-wp" data-idx="${idx}"><option value="">None</option>${wpOpts}</select></div>`:''}
     <div class="field"><label>Start</label><input type="time" class="sb-start" data-idx="${idx}" value="${shift.start}"></div>
     <div class="field"><label>Finish</label><input type="time" class="sb-end" data-idx="${idx}" value="${shift.end}"></div>
-    ${multiMode?`<div class="field"><label>Rate (€/hr)</label><input type="number" class="sb-rate" data-idx="${idx}" value="${shift.rate||hourlyRate}" step="0.1" min="0" style="width:100px;"></div>`:''}
+    ${multiMode?`<div class="field wage-field"><label>Rate (€/hr)</label><input type="number" class="sb-rate" data-idx="${idx}" value="${shift.rate||hourlyRate}" step="0.1" min="0" style="width:100px;"></div>`:''}
     <div class="field"><label>Break (mins)</label><input type="number" class="sb-brk" data-idx="${idx}" value="${shift.brk||0}" min="0" max="480" style="width:100px;"></div>
   </div>`;
 }
@@ -815,7 +976,7 @@ function buildShiftBlock(idx,shift){
 function updateModalPreview(){
   if(!multiMode){
     const s=document.querySelector('.sb-start'),e=document.querySelector('.sb-end'),b=document.querySelector('.sb-brk');
-    if(s&&e){const h=calcHours(s.value,e.value,parseInt(b?.value||0));document.getElementById('hours-preview').textContent=fmtH(h)+' hrs  •  €'+(h*hourlyRate).toFixed(2);}
+    if(s&&e){const h=calcHours(s.value,e.value,parseInt(b?.value||0));document.getElementById('hours-preview').textContent=fmtH(h)+' hrs  •  '+money(h*hourlyRate);}
     return;
   }
   let total=0;
@@ -826,7 +987,7 @@ function updateModalPreview(){
     const r=document.querySelector('.sb-rate[data-idx="'+i+'"]');
     if(s&&e)total+=calcHours(s.value,e.value,parseInt(b?.value||0))*(parseFloat(r?.value)||hourlyRate);
   });
-  document.getElementById('day-total-preview').textContent='Day total: €'+total.toFixed(2);
+  document.getElementById('day-total-preview').textContent='Day total: '+money(total);
 }
 
 function renderShiftBlocks(){
@@ -902,70 +1063,307 @@ document.getElementById('modal-delete').addEventListener('click',async()=>{
 document.getElementById('prev-btn').addEventListener('click',()=>{currentDate.setMonth(currentDate.getMonth()-1);loadMonthSettings(currentDate.getFullYear(),currentDate.getMonth());});
 document.getElementById('next-btn').addEventListener('click',()=>{currentDate.setMonth(currentDate.getMonth()+1);loadMonthSettings(currentDate.getFullYear(),currentDate.getMonth());});
 
-// Import
-document.getElementById('import-btn').addEventListener('click',()=>{document.getElementById('import-text').value='';document.getElementById('import-result').textContent='';document.getElementById('import-modal').classList.remove('hidden');});
-document.getElementById('import-cancel').addEventListener('click',()=>document.getElementById('import-modal').classList.add('hidden'));
-document.getElementById('import-save').addEventListener('click',async()=>{
-  if(!currentUser)return;
-  const lines=document.getElementById('import-text').value.trim().split('\n');
-  const resultEl=document.getElementById('import-result');
-  const batch=writeBatch(db);let count=0,errors=[];
-  for(let line of lines){
-    line=line.trim();if(!line)continue;
-    const p=line.split(/\s+/);if(p.length<3){errors.push(line);continue;}
-    const[dateStr,start,end]=p;
-    if(!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)||!/^\d{2}:\d{2}$/.test(start)||!/^\d{2}:\d{2}$/.test(end)){errors.push(line);continue;}
-    batch.set(doc(db,'users',currentUser.uid,'shifts',dateStr),{shifts:[{start,end,brk:0,rate:hourlyRate,wp:''}]});
-    count++;
+// ============================================================
+// IMPORT: date start end [wage] [workplace], asks before adding new workplaces
+// ============================================================
+let importPending=null;
+
+function validDate(t){
+  const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(t);if(!m)return false;
+  const d=new Date(+m[1],+m[2]-1,+m[3]);
+  return d.getFullYear()===+m[1]&&d.getMonth()===+m[2]-1&&d.getDate()===+m[3];
+}
+function normTime(t){
+  const m=/^(\d{1,2}):(\d{2})$/.exec(t);if(!m)return null;
+  const h=+m[1],mi=+m[2];if(h>23||mi>59)return null;
+  return pad2(h)+':'+pad2(mi);
+}
+function parseImport(text){
+  const rows=[],errors=[];
+  text.split(/\r?\n/).forEach(raw=>{
+    const line=raw.trim();if(!line)return;
+    const p=line.split(/\s+/);
+    const date=p[0],start=p[1]?normTime(p[1]):null,end=p[2]?normTime(p[2]):null;
+    if(p.length<3||!validDate(date)||!start||!end){errors.push(line);return;}
+    let rate=null,rest=p.slice(3);
+    if(rest.length){
+      if(/^\d+([.,]\d+)?$/.test(rest[0])){rate=parseFloat(rest[0].replace(',','.'));rest=rest.slice(1);}
+      else if(rest[0]==='-'){rest=rest.slice(1);}
+    }
+    rows.push({date,start,end,rate,explicit:rate!=null,wp:rest.join(' '),line});
+  });
+  return {rows,errors};
+}
+function resetImportUI(){
+  importPending=null;
+  $('import-prompt').classList.add('hidden');
+  $('import-wp-section').classList.add('hidden');
+  $('import-months-wrap').classList.add('hidden');
+  $('import-wp-list').innerHTML='';
+  $('import-save').textContent='Import All';
+  $('import-result').textContent='';
+}
+$('import-btn').addEventListener('click',()=>{$('import-text').value='';resetImportUI();$('import-modal').classList.remove('hidden');});
+$('import-cancel').addEventListener('click',()=>$('import-modal').classList.add('hidden'));
+$('import-text').addEventListener('input',()=>{if(importPending)resetImportUI();});
+
+function showImportPrompt(){
+  const {newWps,needMulti}=importPending;
+  $('import-prompt').classList.remove('hidden');
+  if(newWps.length){
+    $('import-wp-list').innerHTML=newWps.map((n,i)=>'<label class="ip-row"><input type="checkbox" class="ip-wp-chk" data-i="'+i+'" checked><span class="ip-name">'+esc(n.name)+'</span><input type="number" class="ip-wp-rate" data-i="'+i+'" value="'+n.rate+'" step="0.01" min="0"> €/hr</label>').join('');
+    $('import-wp-section').classList.remove('hidden');
   }
-  if(!count){resultEl.textContent='No valid shifts!';resultEl.className='import-result error';return;}
-  try{syncEl.textContent='● Syncing...';syncEl.className='sync-status syncing';await batch.commit();resultEl.textContent='✅ '+count+' shifts imported!';resultEl.className='import-result';setTimeout(()=>document.getElementById('import-modal').classList.add('hidden'),1500);}
-  catch(e){resultEl.textContent='Error. Check connection.';resultEl.className='import-result error';}
+  if(needMulti.length){
+    const names=needMulti.map(mk=>{const [y,mo]=mk.split('-');return MONTHS_SHORT[+mo-1]+' '+y;}).join(', ');
+    $('import-multi-text').textContent='Turn on "Multiple rates / workplaces" for: '+names+' (needed to see workplaces and different rates in those months)';
+    $('import-months-wrap').classList.remove('hidden');
+  }
+  $('import-save').textContent='Continue import';
+  $('import-result').textContent='';
+}
+
+async function commitImport(){
+  const {rows,errors,newWps,needMulti}=importPending;
+  const resultEl=$('import-result');
+  try{
+    syncEl.textContent='● Syncing...';syncEl.className='sync-status syncing';
+    let added=0;
+    if(newWps.length){
+      document.querySelectorAll('.ip-wp-chk').forEach(chk=>{
+        if(!chk.checked)return;
+        const i=+chk.dataset.i;
+        const typed=parseFloat(document.querySelector('.ip-wp-rate[data-i="'+i+'"]').value);
+        const rate=isNaN(typed)?newWps[i].rate:typed;
+        workplaces.push({name:newWps[i].name,rate,color:WP_COLORS[workplaces.length%WP_COLORS.length]});
+        rows.forEach(r=>{if(!r.explicit&&r.wp===newWps[i].name)r.rate=rate;});
+        added++;
+      });
+      if(added)await saveWorkplaces();
+    }
+    const byDate={};
+    rows.forEach(r=>{(byDate[r.date]=byDate[r.date]||[]).push({start:r.start,end:r.end,brk:0,rate:r.rate,wp:r.wp});});
+    const uid=currentUser.uid;
+    const ops=Object.keys(byDate).map(k=>({ref:doc(db,'users',uid,'shifts',k),data:{shifts:byDate[k]}}));
+    if(needMulti.length&&$('import-multi-chk').checked){
+      needMulti.forEach(mk=>ops.push({ref:doc(db,'users',uid,'rates',mk),data:{multiMode:true},merge:true}));
+    }
+    for(let i=0;i<ops.length;i+=400){
+      const batch=writeBatch(db);
+      ops.slice(i,i+400).forEach(o=>o.merge?batch.set(o.ref,o.data,{merge:true}):batch.set(o.ref,o.data));
+      await batch.commit();
+    }
+    let msg='✅ '+rows.length+' shift(s) on '+Object.keys(byDate).length+' day(s) imported';
+    if(added)msg+=' · '+added+' workplace(s) added';
+    if(errors.length)msg+=' · '+errors.length+' line(s) skipped: '+errors.slice(0,2).join(' | ');
+    resultEl.textContent=msg;resultEl.className='import-result';
+    importPending=null;
+    loadMonthSettings(currentDate.getFullYear(),currentDate.getMonth());
+    setTimeout(()=>$('import-modal').classList.add('hidden'),errors.length?4000:1800);
+  }catch(e){
+    console.error(e);
+    resultEl.textContent='Error. Check connection.';resultEl.className='import-result error';
+  }
+}
+
+$('import-save').addEventListener('click',async()=>{
+  if(!currentUser)return;
+  const resultEl=$('import-result');
+  if(!importPending){
+    const {rows,errors}=parseImport($('import-text').value);
+    if(!rows.length){resultEl.textContent='No valid shifts found!';resultEl.className='import-result error';return;}
+    const newWps=[];
+    rows.forEach(r=>{
+      if(!r.wp)return;
+      const ex=workplaces.find(w=>w.name.toLowerCase()===r.wp.toLowerCase());
+      if(ex){r.wp=ex.name;return;}
+      let n=newWps.find(x=>x.name.toLowerCase()===r.wp.toLowerCase());
+      if(!n){n={name:r.wp,rate:null};newWps.push(n);}
+      r.wp=n.name;
+      if(n.rate==null&&r.rate!=null)n.rate=r.rate;
+    });
+    rows.forEach(r=>{
+      if(r.rate!=null)return;
+      const ex=r.wp?workplaces.find(w=>w.name===r.wp):null;
+      const nw=r.wp?newWps.find(x=>x.name===r.wp):null;
+      r.rate=ex?ex.rate:(nw&&nw.rate!=null?nw.rate:hourlyRate);
+    });
+    newWps.forEach(n=>{if(n.rate==null)n.rate=hourlyRate;});
+    const months=[...new Set(rows.filter(r=>r.wp||r.explicit).map(r=>r.date.slice(0,7)))].sort();
+    const needMulti=[];
+    for(const mk of months){
+      const snap=await getDoc(doc(db,'users',currentUser.uid,'rates',mk));
+      const md=snap.exists()?snap.data():{};
+      if(md.multiMode)continue;
+      const def=md.rate||12.1;
+      if(rows.some(r=>r.date.startsWith(mk)&&(r.wp||(r.explicit&&Math.abs(r.rate-def)>0.001))))needMulti.push(mk);
+    }
+    importPending={rows,errors,newWps,needMulti};
+    if(newWps.length||needMulti.length){showImportPrompt();return;}
+  }
+  await commitImport();
 });
 
-// Export txt
-document.getElementById('export-txt-btn').addEventListener('click',()=>{
-  const lines=Object.keys(shifts).sort().flatMap(k=>{const d=shifts[k];const sl=Array.isArray(d.shifts)?d.shifts:[{start:d.start,end:d.end}];return sl.map(s=>k+' '+s.start+' '+s.end);});
-  if(!lines.length){showToast('No shifts to export',true);return;}
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain'}));a.download='shifts_export.txt';a.click();
-});
+// ============================================================
+// EXPORT with filters (period, weekdays, workplace, columns, currency)
+// ============================================================
+const CUR_SYMBOL={EUR:'€',USD:'$',GBP:'£',CHF:'CHF ',SEK:'kr',NOK:'kr',DKK:'kr',THB:'฿',JPY:'¥',NONE:''};
+function fmtCur(x,code){
+  if(['SEK','NOK','DKK'].includes(code))return x.toFixed(2)+' kr';
+  return (CUR_SYMBOL[code]||'')+x.toFixed(2);
+}
+const WD_NAMES=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 
-// Export ICS
-document.getElementById('export-ics-btn').addEventListener('click',()=>{
-  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Shift Tracker//EN','CALSCALE:GREGORIAN'];
+function download(name,blob){
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function getExportRows(){
+  const period=$('ex-period').value;
+  const y=currentDate.getFullYear(),mk=y+'-'+pad2(currentDate.getMonth()+1);
+  const from=$('ex-from').value,to=$('ex-to').value;
+  const days=new Set([...document.querySelectorAll('.ex-day:checked')].map(c=>parseInt(c.value)));
+  const wpSel=$('ex-wp').value;
+  const out=[];
   Object.keys(shifts).sort().forEach(k=>{
-    const d=shifts[k],sl=Array.isArray(d.shifts)?d.shifts:[{start:d.start,end:d.end,wp:'',rate:hourlyRate,brk:0}];
-    const[y,mo,day]=k.split('-');
-    sl.forEach((s,i)=>{
-      const h=calcHours(s.start,s.end,s.brk||0),earn=(h*(s.rate||hourlyRate)).toFixed(2);
-      lines.push('BEGIN:VEVENT','UID:'+k+'-'+i+'@shifttracker','DTSTART;TZID=Europe/Helsinki:'+y+mo+day+'T'+s.start.replace(':','')+'00','DTEND;TZID=Europe/Helsinki:'+y+mo+day+'T'+s.end.replace(':','')+'00','SUMMARY:'+(s.wp?'Work - '+s.wp:'Work Shift'),'DESCRIPTION:'+fmtH(h)+' hrs • €'+earn,'END:VEVENT');
+    if(period==='month'&&!k.startsWith(mk))return;
+    if(period==='year'&&!k.startsWith(y+'-'))return;
+    if(period==='custom'&&((from&&k<from)||(to&&k>to)))return;
+    const [yy,mm,dd]=k.split('-').map(Number);
+    const dow=new Date(yy,mm-1,dd).getDay();
+    if(!days.has(dow))return;
+    normShifts(shifts[k]).forEach((s,i)=>{
+      if(wpSel!=='*'&&(s.wp||'')!==wpSel)return;
+      const h=calcHours(s.start,s.end,s.brk||0),rate=s.rate||hourlyRate;
+      out.push({date:k,idx:i,dow,start:s.start,end:s.end,brk:s.brk||0,hours:h,rate,earn:h*rate,wp:s.wp||''});
     });
   });
-  lines.push('END:VCALENDAR');
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/calendar'}));a.download='shifts.ics';a.click();
-  showToast('✅ .ics exported!');
-});
-
-// Export CSV
-document.getElementById('export-sheets-btn').addEventListener('click',()=>{
-  const rows=[['Date','Workplace','Start','End','Hours','Rate','Earnings']];
-  Object.keys(shifts).sort().forEach(k=>{const d=shifts[k];const sl=Array.isArray(d.shifts)?d.shifts:[{start:d.start,end:d.end,brk:d.brk||0,wp:'',rate:hourlyRate}];sl.forEach(s=>{const h=calcHours(s.start,s.end,s.brk||0);rows.push([k,s.wp||'',s.start,s.end,fmtH(h),(s.rate||hourlyRate).toFixed(2),(h*(s.rate||hourlyRate)).toFixed(2)]);});});
-  const csv=rows.map(r=>r.map(c=>'"'+c+'"').join(',')).join('\n');
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='shifts.csv';a.click();
-  showToast('✅ CSV exported!');
-});
-
-// Export PDF
-document.getElementById('export-pdf-btn').addEventListener('click',()=>{
-  const y=currentDate.getFullYear(),m=currentDate.getMonth();
-  let rows='',totalH=0,totalE=0;
-  Object.keys(shifts).filter(k=>k.startsWith(y+'-'+String(m+1).padStart(2,'0'))).sort().forEach(k=>{
-    const d=shifts[k];const sl=Array.isArray(d.shifts)?d.shifts:[{start:d.start,end:d.end,brk:d.brk||0,wp:'',rate:hourlyRate}];
-    sl.forEach(s=>{const h=calcHours(s.start,s.end,s.brk||0),e=h*(s.rate||hourlyRate);totalH+=h;totalE+=e;rows+=`<tr><td>${k}</td><td>${s.wp||'-'}</td><td>${s.start}</td><td>${s.end}</td><td>${fmtH(h)}</td><td>€${(s.rate||hourlyRate).toFixed(2)}</td><td>€${e.toFixed(2)}</td></tr>`;});
+  return out;
+}
+function periodLabel(){
+  const p=$('ex-period').value,y=currentDate.getFullYear();
+  if(p==='month')return y+'-'+pad2(currentDate.getMonth()+1);
+  if(p==='year')return String(y);
+  if(p==='custom')return ($('ex-from').value||'start')+'_to_'+($('ex-to').value||'end');
+  return 'all';
+}
+function exportOpts(){
+  return {wp:$('ex-inc-wp').checked,hours:$('ex-inc-hours').checked,rate:$('ex-inc-rate').checked,earn:$('ex-inc-earn').checked,cur:$('ex-cur').value};
+}
+function updateExportPreview(){
+  const rows=getExportRows(),o=exportOpts();
+  const h=rows.reduce((a,r)=>a+r.hours,0),e=rows.reduce((a,r)=>a+r.earn,0);
+  let t=rows.length+' shift(s) · '+fmtH(h)+' hrs';
+  if(o.earn)t+=' · '+(hideWages?'•••':fmtCur(e,o.cur));
+  $('ex-preview').textContent=t;
+}
+function openExport(fmt){
+  $('ex-format').value=fmt;
+  $('ex-period').value='month';
+  $('ex-custom').classList.add('hidden');
+  const y=currentDate.getFullYear(),m=currentDate.getMonth(),last=new Date(y,m+1,0).getDate();
+  $('ex-from').value=y+'-'+pad2(m+1)+'-01';
+  $('ex-to').value=y+'-'+pad2(m+1)+'-'+pad2(last);
+  document.querySelectorAll('.ex-day').forEach(c=>c.checked=true);
+  const names=new Set(workplaces.map(w=>w.name));
+  Object.keys(shifts).forEach(k=>normShifts(shifts[k]).forEach(s=>{if(s.wp)names.add(s.wp);}));
+  $('ex-wp').innerHTML='<option value="*">All workplaces</option><option value="">No workplace</option>'+[...names].map(n=>'<option value="'+esc(n)+'">'+esc(n)+'</option>').join('');
+  $('ex-inc-wp').checked=true;$('ex-inc-hours').checked=true;
+  $('ex-inc-rate').checked=!hideWages;$('ex-inc-earn').checked=!hideWages;
+  let cur='EUR';try{cur=localStorage.getItem('export_cur')||'EUR';}catch(e){}
+  $('ex-cur').value=cur;
+  updateExportPreview();
+  $('export-modal').classList.remove('hidden');
+}
+[['export-txt-btn','txt'],['export-ics-btn','ics'],['export-sheets-btn','csv'],['export-pdf-btn','pdf']].forEach(([id,f])=>$(id).addEventListener('click',()=>openExport(f)));
+$('ex-cancel').addEventListener('click',()=>$('export-modal').classList.add('hidden'));
+$('ex-period').addEventListener('change',()=>{$('ex-custom').classList.toggle('hidden',$('ex-period').value!=='custom');});
+$('export-modal').addEventListener('change',updateExportPreview);
+$('export-modal').addEventListener('input',updateExportPreview);
+document.querySelectorAll('.ex-quick button').forEach(btn=>btn.addEventListener('click',()=>{
+  const set=btn.dataset.set;
+  document.querySelectorAll('.ex-day').forEach(c=>{
+    const v=parseInt(c.value);
+    c.checked=set==='all'||(set==='week'&&v>=1&&v<=5)||(set==='wknd'&&(v===0||v===6));
   });
-  const win=window.open('','_blank');
-  win.document.write(`<html><head><title>Shift Report - ${MONTHS[m]} ${y}</title><style>body{font-family:sans-serif;padding:20px;}h2{margin-bottom:12px;}table{width:100%;border-collapse:collapse;}th,td{border:1px solid #ddd;padding:8px;text-align:left;font-size:13px;}th{background:#f4f4f4;font-weight:600;}tfoot td{font-weight:bold;background:#f9f9f9;}</style></head><body><h2>Shift Report — ${MONTHS[m]} ${y}</h2><table><thead><tr><th>Date</th><th>Workplace</th><th>Start</th><th>End</th><th>Hours</th><th>Rate</th><th>Earnings</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td colspan="4"><strong>Total</strong></td><td>${fmtH(totalH)}</td><td></td><td>€${totalE.toFixed(2)}</td></tr></tfoot></table></body></html>`);
-  win.document.close();win.print();
+  updateExportPreview();
+}));
+
+function icsEsc(t){return String(t).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,');}
+function buildTxt(rows,o){
+  return rows.map(r=>{
+    let l=r.date+' '+r.start+' '+r.end;
+    if(o.rate)l+=' '+r.rate.toFixed(2);else if(o.wp&&r.wp)l+=' -';
+    if(o.wp&&r.wp)l+=' '+r.wp;
+    return l;
+  }).join('\n');
+}
+function buildCsv(rows,o){
+  const head=['Date','Day'];
+  if(o.wp)head.push('Workplace');
+  head.push('Start','End');
+  if(o.hours)head.push('Hours');
+  if(o.rate)head.push('Rate ('+o.cur+'/hr)');
+  if(o.earn)head.push('Earnings ('+o.cur+')');
+  const lines=[head].concat(rows.map(r=>{
+    const l=[r.date,WD_NAMES[r.dow]];
+    if(o.wp)l.push(r.wp);
+    l.push(r.start,r.end);
+    if(o.hours)l.push(fmtH(r.hours));
+    if(o.rate)l.push(r.rate.toFixed(2));
+    if(o.earn)l.push(r.earn.toFixed(2));
+    return l;
+  }));
+  return '\ufeff'+lines.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+}
+function buildIcs(rows,o){
+  const stamp=new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
+  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Shift Tracker//EN','CALSCALE:GREGORIAN'];
+  rows.forEach(r=>{
+    const [y,mo,d]=r.date.split('-');
+    let ey=y,emo=mo,ed=d;
+    if(timeToMins(r.end)<=timeToMins(r.start)){const n=new Date(+y,+mo-1,+d+1);ey=String(n.getFullYear());emo=pad2(n.getMonth()+1);ed=pad2(n.getDate());}
+    const parts=[];
+    if(o.hours)parts.push(fmtH(r.hours)+' hrs');
+    if(o.rate)parts.push('rate '+fmtCur(r.rate,o.cur)+'/hr');
+    if(o.earn)parts.push(fmtCur(r.earn,o.cur));
+    lines.push('BEGIN:VEVENT','UID:'+r.date+'-'+r.idx+'@shifttracker','DTSTAMP:'+stamp,
+      'DTSTART;TZID=Europe/Helsinki:'+y+mo+d+'T'+r.start.replace(':','')+'00',
+      'DTEND;TZID=Europe/Helsinki:'+ey+emo+ed+'T'+r.end.replace(':','')+'00',
+      'SUMMARY:'+icsEsc(o.wp&&r.wp?'Work - '+r.wp:'Work Shift'),
+      'DESCRIPTION:'+icsEsc(parts.join(' • ')),'END:VEVENT');
+  });
+  lines.push('END:VCALENDAR');
+  return lines.join('\r\n');
+}
+function buildPdfHtml(rows,o){
+  const cols=[{h:'Date',g:r=>r.date},{h:'Day',g:r=>WD_NAMES[r.dow]}];
+  if(o.wp)cols.push({h:'Workplace',g:r=>r.wp||'-'});
+  cols.push({h:'Start',g:r=>r.start},{h:'End',g:r=>r.end});
+  if(o.hours)cols.push({h:'Hours',g:r=>fmtH(r.hours),k:'hours'});
+  if(o.rate)cols.push({h:'Rate',g:r=>fmtCur(r.rate,o.cur)});
+  if(o.earn)cols.push({h:'Earnings',g:r=>fmtCur(r.earn,o.cur),k:'earn'});
+  const th=rows.reduce((a,r)=>a+r.hours,0),te=rows.reduce((a,r)=>a+r.earn,0);
+  const body=rows.map(r=>'<tr>'+cols.map(c=>'<td>'+esc(c.g(r))+'</td>').join('')+'</tr>').join('');
+  const foot='<tr>'+cols.map((c,i)=>'<td>'+(i===0?'Total':c.k==='hours'?fmtH(th):c.k==='earn'?esc(fmtCur(te,o.cur)):'')+'</td>').join('')+'</tr>';
+  const days=[...document.querySelectorAll('.ex-day:checked')].map(c=>WD_NAMES[+c.value]);
+  const wpTxt=$('ex-wp').value==='*'?'All workplaces':($('ex-wp').value||'No workplace');
+  return '<html><head><meta charset="utf-8"><title>Shift Report '+esc(periodLabel())+'</title><style>body{font-family:sans-serif;padding:20px;color:#111}h2{margin-bottom:4px}p{margin:2px 0 12px;color:#555;font-size:12px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ccc;padding:7px;text-align:left;font-size:13px}th{background:#f1f1f1}tfoot td{font-weight:bold;background:#f8f8f8}</style></head><body><h2>Shift Report — '+esc(periodLabel())+'</h2><p>'+esc(wpTxt)+' · '+esc(days.join(', '))+'</p><table><thead><tr>'+cols.map(c=>'<th>'+c.h+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody><tfoot>'+foot+'</tfoot></table></body></html>';
+}
+$('ex-go').addEventListener('click',()=>{
+  const rows=getExportRows(),o=exportOpts(),fmt=$('ex-format').value,lab=periodLabel();
+  if(!rows.length){showToast('No shifts match these filters',true);return;}
+  try{localStorage.setItem('export_cur',o.cur);}catch(e){}
+  if(fmt==='txt')download('shifts_'+lab+'.txt',new Blob([buildTxt(rows,o)],{type:'text/plain'}));
+  else if(fmt==='csv')download('shifts_'+lab+'.csv',new Blob([buildCsv(rows,o)],{type:'text/csv;charset=utf-8'}));
+  else if(fmt==='ics')download('shifts_'+lab+'.ics',new Blob([buildIcs(rows,o)],{type:'text/calendar'}));
+  else{
+    const win=window.open('','_blank');
+    if(!win){showToast('Pop-up blocked. Allow pop-ups for this site.',true);return;}
+    win.document.write(buildPdfHtml(rows,o));win.document.close();win.print();
+  }
+  $('export-modal').classList.add('hidden');
+  showToast('✅ Exported '+rows.length+' shift(s)');
 });
 
 // Workplace manager
@@ -977,7 +1375,7 @@ function renderWpList(){
     <div class="wp-item" id="wpi-${i}">
       <div class="wp-color" style="background:${w.color}"></div>
       <span class="wp-name" style="flex:1">${w.name}</span>
-      <span class="wp-rate">€${w.rate}/hr</span>
+      <span class="wp-rate wage-field">€${w.rate}/hr</span>
       <button class="btn-wp-edit" data-idx="${i}">✏️ Edit</button>
       <button class="wp-del" data-idx="${i}">✕</button>
     </div>`).join('');
@@ -989,7 +1387,7 @@ function renderWpList(){
     btn.textContent='▲ Close';
     const row=document.createElement('div');
     row.className='wp-edit-row';
-    row.innerHTML=`<input type="text" class="wp-edit-name" value="${w.name}" placeholder="Name"><input type="number" class="wp-edit-rate" value="${w.rate}" placeholder="€/hr" step="0.1" min="0"><button class="btn-wp-save" data-idx="${i}">Save</button>`;
+    row.innerHTML=`<input type="text" class="wp-edit-name" value="${w.name}" placeholder="Name"><input type="number" class="wp-edit-rate wage-field" value="${w.rate}" placeholder="€/hr" step="0.1" min="0"><button class="btn-wp-save" data-idx="${i}">Save</button>`;
     item.appendChild(row);
     row.querySelector('.btn-wp-save').addEventListener('click', async()=>{
       const newName=row.querySelector('.wp-edit-name').value.trim();
@@ -1014,6 +1412,24 @@ document.getElementById('wp-add-btn').addEventListener('click',async()=>{
   document.getElementById('wp-name-input').value='';document.getElementById('wp-rate-input').value='';
   renderWpList();showToast('✅ Workplace added!');
 });
+
+// ============================================================
+// HIDE / SHOW WAGES (for showing the app to others)
+// ============================================================
+function applyPrivacy(){
+  document.body.classList.toggle('hide-wages',hideWages);
+  const btn=$('privacy-btn');
+  btn.textContent=hideWages?'🙈 Hidden':'👁 Wages';
+  btn.classList.toggle('on',hideWages);
+}
+$('privacy-btn').addEventListener('click',()=>{
+  hideWages=!hideWages;
+  try{localStorage.setItem('hide_wages',hideWages?'1':'0');}catch(e){}
+  applyPrivacy();render();updateModalPreview();
+  showToast(hideWages?'Wages hidden on this screen':'Wages shown');
+});
+applyPrivacy();
+
 </script>
 </body>
 </html>
