@@ -226,6 +226,7 @@ body.hide-wages .wage-field { display: none !important; }
 .ip-check { display: flex; align-items: flex-start; gap: 8px; font-size: 12px; color: #ddd; line-height: 1.5; margin-top: 8px; cursor: pointer; }
 
 
+.login-error { max-width: 320px; font-size: 12px; line-height: 1.6; text-align: center; color: #e07070; background: #2a1515; border: 1px solid #5a2020; border-radius: 8px; padding: 8px 12px; }
 .toast { position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%); background: #1D9E75; color: white; padding: 10px 20px; border-radius: 20px; font-size: 13px; z-index: 999; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
 .toast.show { opacity: 1; }
 .toast.error { background: #A32D2D; }
@@ -241,6 +242,7 @@ body.hide-wages .wage-field { display: none !important; }
       <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
       Sign in with Google
     </button>
+    <div class="login-error hidden" id="login-error"></div>
 
     <div class="login-info">
       <h2>What Shift Tracker does</h2>
@@ -544,6 +546,7 @@ const firebaseConfig = {
 // SET YOUR ADMIN UID HERE (from Firebase Authentication tab)
 // หา UID ได้จาก Firebase → Authentication → Users → copy User UID
 // ============================================================
+// Put your UID between the quotes. For more than one admin: ['UID1', 'UID2']
 const ADMIN_UIDS = ['9xNHIlxFtYShVZQe5FtQNK6cD1V2', 'xIGW9TBNbdQXP0TEMNh5maPgOhf1'];
 // ============================================================
 
@@ -583,7 +586,7 @@ provider.addScope('https://www.googleapis.com/auth/calendar.events');
 onAuthStateChanged(auth, async user => {
   if(user) {
     currentUser=user;
-    isAdmin = (user.uid === ADMIN_UID);
+    try { isAdmin = ADMIN_UIDS.includes(user.uid); } catch(e) { isAdmin = false; }
     document.getElementById('login-screen').classList.add('hidden');
     document.getElementById('main-app').classList.remove('hidden');
     document.getElementById('user-avatar').src=user.photoURL||'';
@@ -604,8 +607,25 @@ onAuthStateChanged(auth, async user => {
   }
 });
 
+function showLoginError(msg){const el=document.getElementById('login-error');el.textContent=msg;el.classList.remove('hidden');}
+if(/(Line\/|FBAN|FBAV|Instagram|MicroMessenger)/i.test(navigator.userAgent)){
+  showLoginError('You seem to be using an in-app browser (LINE, Facebook, Instagram). Google blocks sign-in there. Open this page in Chrome or Safari.');
+}
 document.getElementById('btn-google-login').addEventListener('click', async()=>{
-  try { await signInWithPopup(auth,provider); } catch(e){ console.error(e); }
+  try { await signInWithPopup(auth,provider); }
+  catch(e){
+    console.error(e);
+    const m={
+      'auth/unauthorized-domain':'Sign-in blocked: this website address is not authorized in Firebase. Add it in Firebase, Authentication, Settings, Authorized domains.',
+      'auth/popup-blocked':'The sign-in pop-up was blocked. Allow pop-ups for this site and try again.',
+      'auth/popup-closed-by-user':'The sign-in window was closed before finishing. Try again.',
+      'auth/cancelled-popup-request':'The sign-in window was closed before finishing. Try again.',
+      'auth/network-request-failed':'Network error. Check your connection and try again.',
+      'auth/operation-not-allowed':'Google sign-in is not enabled in Firebase (Authentication, Sign-in method).',
+      'auth/web-storage-unsupported':'This browser blocks storage needed for sign-in. Try Chrome or turn off private mode.'
+    };
+    showLoginError(m[e.code]||('Sign-in failed ('+(e.code||e.message||'unknown error')+'). Please send this message to the developer.'));
+  }
 });
 document.getElementById('btn-signout').addEventListener('click', ()=>signOut(auth));
 
@@ -1390,46 +1410,4 @@ function renderWpList(){
     row.innerHTML=`<input type="text" class="wp-edit-name" value="${w.name}" placeholder="Name"><input type="number" class="wp-edit-rate wage-field" value="${w.rate}" placeholder="€/hr" step="0.1" min="0"><button class="btn-wp-save" data-idx="${i}">Save</button>`;
     item.appendChild(row);
     row.querySelector('.btn-wp-save').addEventListener('click', async()=>{
-      const newName=row.querySelector('.wp-edit-name').value.trim();
-      const newRate=parseFloat(row.querySelector('.wp-edit-rate').value)||workplaces[i].rate;
-      if(!newName)return;
-      workplaces[i].name=newName; workplaces[i].rate=newRate;
-      await saveWorkplaces();
-      showToast('✅ Workplace updated!'); renderWpList();
-    });
-  }));
-  document.querySelectorAll('.wp-del').forEach(btn=>btn.addEventListener('click',async()=>{
-    workplaces.splice(parseInt(btn.dataset.idx),1);
-    await saveWorkplaces(); renderWpList(); showToast('Workplace removed');
-  }));
-}
-
-document.getElementById('wp-add-btn').addEventListener('click',async()=>{
-  const name=document.getElementById('wp-name-input').value.trim(),rate=parseFloat(document.getElementById('wp-rate-input').value)||hourlyRate;
-  if(!name)return;
-  workplaces.push({name,rate,color:WP_COLORS[workplaces.length%WP_COLORS.length]});
-  await saveWorkplaces();
-  document.getElementById('wp-name-input').value='';document.getElementById('wp-rate-input').value='';
-  renderWpList();showToast('✅ Workplace added!');
-});
-
-// ============================================================
-// HIDE / SHOW WAGES (for showing the app to others)
-// ============================================================
-function applyPrivacy(){
-  document.body.classList.toggle('hide-wages',hideWages);
-  const btn=$('privacy-btn');
-  btn.textContent=hideWages?'🙈 Hidden':'👁 Wages';
-  btn.classList.toggle('on',hideWages);
-}
-$('privacy-btn').addEventListener('click',()=>{
-  hideWages=!hideWages;
-  try{localStorage.setItem('hide_wages',hideWages?'1':'0');}catch(e){}
-  applyPrivacy();render();updateModalPreview();
-  showToast(hideWages?'Wages hidden on this screen':'Wages shown');
-});
-applyPrivacy();
-
-</script>
-</body>
-</html>
+      const newName=row.querySelect
