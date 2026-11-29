@@ -1410,4 +1410,46 @@ function renderWpList(){
     row.innerHTML=`<input type="text" class="wp-edit-name" value="${w.name}" placeholder="Name"><input type="number" class="wp-edit-rate wage-field" value="${w.rate}" placeholder="€/hr" step="0.1" min="0"><button class="btn-wp-save" data-idx="${i}">Save</button>`;
     item.appendChild(row);
     row.querySelector('.btn-wp-save').addEventListener('click', async()=>{
-      const newName=row.querySelect
+      const newName=row.querySelector('.wp-edit-name').value.trim();
+      const newRate=parseFloat(row.querySelector('.wp-edit-rate').value)||workplaces[i].rate;
+      if(!newName)return;
+      workplaces[i].name=newName; workplaces[i].rate=newRate;
+      await saveWorkplaces();
+      showToast('✅ Workplace updated!'); renderWpList();
+    });
+  }));
+  document.querySelectorAll('.wp-del').forEach(btn=>btn.addEventListener('click',async()=>{
+    workplaces.splice(parseInt(btn.dataset.idx),1);
+    await saveWorkplaces(); renderWpList(); showToast('Workplace removed');
+  }));
+}
+
+document.getElementById('wp-add-btn').addEventListener('click',async()=>{
+  const name=document.getElementById('wp-name-input').value.trim(),rate=parseFloat(document.getElementById('wp-rate-input').value)||hourlyRate;
+  if(!name)return;
+  workplaces.push({name,rate,color:WP_COLORS[workplaces.length%WP_COLORS.length]});
+  await saveWorkplaces();
+  document.getElementById('wp-name-input').value='';document.getElementById('wp-rate-input').value='';
+  renderWpList();showToast('✅ Workplace added!');
+});
+
+// ============================================================
+// HIDE / SHOW WAGES (for showing the app to others)
+// ============================================================
+function applyPrivacy(){
+  document.body.classList.toggle('hide-wages',hideWages);
+  const btn=$('privacy-btn');
+  btn.textContent=hideWages?'🙈 Hidden':'👁 Wages';
+  btn.classList.toggle('on',hideWages);
+}
+$('privacy-btn').addEventListener('click',()=>{
+  hideWages=!hideWages;
+  try{localStorage.setItem('hide_wages',hideWages?'1':'0');}catch(e){}
+  applyPrivacy();render();updateModalPreview();
+  showToast(hideWages?'Wages hidden on this screen':'Wages shown');
+});
+applyPrivacy();
+
+</script>
+</body>
+</html>
